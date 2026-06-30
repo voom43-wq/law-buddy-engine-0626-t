@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "api/index.py"
+    },
+    {
+      "source": "/(code[1-5]\\.html)",
+      "destination": "frontend/src/$1"
+    },
+    {
+      "source": "/",
+      "destination": "frontend/src/code1.html"
+    }
+  ]
+}

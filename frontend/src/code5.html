@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LawBuddy - Contract Upload</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "surface-container-low": "#f3f3fe",
+                    "surface-dim": "#d9d9e5",
+                    "surface-variant": "#e1e2ed",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "tertiary": "#943700",
+                    "on-surface-variant": "#434655",
+                    "surface": "#faf8ff",
+                    "inverse-surface": "#2e3039",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary-fixed": "#360f00",
+                    "inverse-primary": "#b4c5ff",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#737686",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f0fb",
+                    "surface-container": "#ededf9",
+                    "on-secondary-container": "#586377",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-container": "#d5e0f8",
+                    "on-secondary-fixed": "#111c2d",
+                    "on-tertiary-container": "#ffede6",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#004ac6",
+                    "on-primary-container": "#eeefff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-background": "#191b23",
+                    "secondary": "#545f73",
+                    "surface-container-high": "#e7e7f3",
+                    "outline-variant": "#c3c6d7",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-surface": "#191b23",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#2563eb",
+                    "surface-tint": "#0053db",
+                    "secondary-fixed": "#d8e3fb",
+                    "on-error-container": "#93000a",
+                    "background": "#faf8ff",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "tertiary-container": "#bc4800",
+                    "surface-bright": "#faf8ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "max_width": "1080px",
+                    "xxl": "48px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "header_height": "64px",
+                    "lg": "24px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "h1": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "h3": ["Plus Jakarta Sans"],
+                    "h1-mobile": ["Plus Jakarta Sans"],
+                    "label-bold": ["Plus Jakarta Sans"],
+                    "h2": ["Plus Jakarta Sans"],
+                    "caption": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "h1": ["40px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "h3": ["20px", {"lineHeight": "30px", "fontWeight": "700"}],
+                    "h1-mobile": ["32px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "h2": ["28px", {"lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "caption": ["13px", {"lineHeight": "19.5px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface">
+<!-- TopAppBar Shell -->
+<header class="bg-surface dark:bg-inverse-surface h-[64px] w-full sticky top-0 z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center justify-between px-md max-w-[1080px] mx-auto w-full h-full">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" style="font-size: 24px;">shield</span>
+<span class="text-[22px] font-bold text-primary dark:text-primary-fixed">LawBuddy</span>
+<span class="hidden md:inline-block text-caption font-caption text-secondary dark:text-secondary-fixed-dim ml-sm">법률 정보 제공 서비스</span>
+</div>
+<nav class="hidden md:flex items-center gap-xl">
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Case Search</a>
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary dark:border-primary-fixed pb-1" href="#">Contract Analysis</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Legal Chat</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">My Documents</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-secondary hover:bg-surface-container-low transition-colors p-2 rounded-full">search</button>
+<button class="bg-primary text-on-primary px-md py-xs rounded-lg text-label-bold font-label-bold active:scale-95 transition-transform">Get Started</button>
+</div>
+</div>
+</header>
+<main class="min-h-[calc(100vh-144px)] flex flex-col items-center py-xxl px-md"><div class="w-full max-w-[1080px] mx-auto flex flex-col gap-xl py-xl"><!-- Back Link -->
+<div class="max-w-[640px] mx-auto w-full">
+  <a id="btn-back" class="flex items-center gap-xs text-secondary hover:text-primary transition-colors text-label-bold mb-lg" href="code4.html">
+    <span class="material-symbols-outlined">arrow_back</span>
+    목록으로 돌아가기
+  </a>
+  <!-- Header Section -->
+  <div class="flex flex-col gap-md mb-xl">
+    <div class="flex items-center gap-xs">
+      <span id="risk-dot" class="w-2 h-2 rounded-full bg-[#BA1A1A]"></span>
+      <span id="risk-text" class="text-caption font-label-bold text-[#BA1A1A]">높음</span>
+    </div>
+    <h2 id="clause-title" class="text-[28px] font-bold text-[#1E293B]">-</h2>
+  </div>
+  <!-- Analysis Content -->
+  <div class="flex flex-col gap-xl">
+    <!-- Section: Original Text -->
+    <div class="flex flex-col gap-sm">
+      <h3 class="text-label-bold text-[#1E293B]">원문</h3>
+      <div id="original-text" class="bg-[#F1F5F9] p-md rounded-[12px] text-[13px] text-[#475569] leading-relaxed">
+        -
+      </div>
+    </div>
+    <!-- Section: Simple Explanation -->
+    <div class="flex flex-col gap-sm">
+      <h3 class="text-label-bold text-[#1E293B]">쉬운 해설</h3>
+      <p id="plain-explanation" class="text-[16px] font-bold text-[#1E293B]">-</p>
+    </div>
+    <!-- Section: Warning Callout -->
+    <div class="flex flex-col gap-sm">
+      <h3 class="text-label-bold text-[#1E293B]">이대로 사인하면</h3>
+      <div id="scenario-text" class="bg-[#FEF2F2] p-md rounded-lg text-[#DC2626] text-[15px]">
+        -
+      </div>
+    </div>
+    <!-- Section: Reason -->
+    <div class="flex flex-col gap-sm">
+      <h3 class="text-label-bold text-[#1E293B]">위험한 이유</h3>
+      <p id="risk-reason" class="text-body text-[#475569]">
+        -
+      </p>
+    </div>
+    <!-- Section: Negotiation Suggestion -->
+    <div class="flex flex-col gap-sm">
+      <h3 class="text-label-bold text-[#1E293B]">이렇게 요청해보세요</h3>
+      <div class="bg-white border border-outline-variant shadow-sm rounded-[12px] p-lg flex flex-col gap-lg">
+        <p id="negotiation-text" class="text-body text-[#1E293B] italic">
+          -
+        </p>
+        <button id="btn-copy" class="w-full bg-primary text-on-primary py-md rounded-lg font-label-bold flex items-center justify-center gap-xs active:scale-95 transition-transform">
+          <span class="material-symbols-outlined text-[20px]">content_copy</span>
+          복사하기
+        </button>
+      </div>
+    </div>
+    <!-- Footer Info -->
+    <p id="source-info" class="text-caption text-secondary text-center mt-md">
+      출처: - · AI 분석 결과는 오류가 있을 수 있습니다.
+    </p>
+  </div>
+</div></div></main>
+<!-- Footer Shell -->
+<footer class="bg-surface dark:bg-inverse-surface w-full py-xl border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row items-center justify-between px-md max-w-[1080px] mx-auto w-full gap-md">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="text-label-bold font-label-bold text-primary">LawBuddy</span>
+<p class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim text-center md:text-left">
+                    본 서비스는 법률 정보 제공이며 법률 자문이 아닙니다.
+                </p>
+</div>
+<div class="flex gap-xl">
+<a class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const resultStr = sessionStorage.getItem('analysis_result');
+            const selectedIndexStr = sessionStorage.getItem('selected_clause_index');
+
+            if (!resultStr || selectedIndexStr === null) {
+                // 저장된 결과 데이터가 없거나 선택된 조항 인덱스가 없으면 결과 목록 페이지로 이동
+                location.href = 'code4.html';
+                return;
+            }
+
+            const result = JSON.parse(resultStr);
+            const clauses = result.clauses || [];
+            const index = parseInt(selectedIndexStr, 10);
+            const clause = clauses[index];
+
+            if (!clause) {
+                location.href = 'code4.html';
+                return;
+            }
+
+            // 1. DOM 요소 취득
+            const riskDot = document.getElementById('risk-dot');
+            const riskText = document.getElementById('risk-text');
+            const clauseTitle = document.getElementById('clause-title');
+            const originalText = document.getElementById('original-text');
+            const plainExplanation = document.getElementById('plain-explanation');
+            const scenarioText = document.getElementById('scenario-text');
+            const riskReason = document.getElementById('risk-reason');
+            const negotiationText = document.getElementById('negotiation-text');
+            const btnCopy = document.getElementById('btn-copy');
+            const sourceInfo = document.getElementById('source-info');
+
+            // 2. 위험도 스타일링 분기 (디자인 시스템 토큰 적용)
+            if (clause.risk_level === '높음') {
+                riskDot.className = "w-2 h-2 rounded-full bg-[#BA1A1A]";
+                riskText.className = "text-caption font-label-bold text-[#BA1A1A]";
+                riskText.textContent = "높음";
+
+                // 시나리오 박스 빨강 스타일 적용
+                scenarioText.className = "bg-[#FEF2F2] p-md rounded-lg text-[#BA1A1A] text-[15px] border-l-4 border-[#BA1A1A]";
+            } else if (clause.risk_level === '중간') {
+                riskDot.className = "w-2 h-2 rounded-full bg-[#943700]";
+                riskText.className = "text-caption font-label-bold text-[#943700]";
+                riskText.textContent = "중간";
+
+                // 시나리오 박스 주황 스타일 적용
+                scenarioText.className = "bg-[#FFF7ED] p-md rounded-lg text-[#943700] text-[15px] border-l-4 border-[#943700]";
+            } else {
+                riskDot.className = "w-2 h-2 rounded-full bg-[#2563EB]";
+                riskText.className = "text-caption font-label-bold text-[#2563EB]";
+                riskText.textContent = "낮음";
+
+                // 시나리오 박스 파랑 스타일 적용
+                scenarioText.className = "bg-[#EFF6FF] p-md rounded-lg text-[#2563EB] text-[15px] border-l-4 border-[#2563EB]";
+            }
+
+            // 3. 텍스트 바인딩
+            clauseTitle.textContent = `${clause.category} 조항 분석`;
+            originalText.textContent = `"${clause.original_text}"`;
+            plainExplanation.textContent = clause.plain_explanation;
+            scenarioText.textContent = clause.scenario;
+            riskReason.textContent = clause.risk_reason || "위험 분석 정보가 존재하지 않습니다.";
+            negotiationText.textContent = `"${clause.negotiation_text}"`;
+
+            // 4. 출처 정보 및 링크 바인딩
+            if (clause.source_url) {
+                sourceInfo.innerHTML = `출처: <a href="${clause.source_url}" target="_blank" class="text-primary hover:underline">${clause.source}</a> · AI 분석 결과는 오류가 있을 수 있습니다.`;
+            } else {
+                sourceInfo.textContent = `출처: ${clause.source || "자체 분석 기준"} · AI 분석 결과는 오류가 있을 수 있습니다.`;
+            }
+
+            // 5. 협상안 복사하기 및 사용자 피드백(toast 느낌) 연동
+            btnCopy.addEventListener('click', () => {
+                const textToCopy = clause.negotiation_text;
+                navigator.clipboard.writeText(textToCopy)
+                    .then(() => {
+                        const originalHtml = btnCopy.innerHTML;
+                        btnCopy.innerHTML = `<span class="material-symbols-outlined text-[20px]">done</span> 복사되었습니다!`;
+                        btnCopy.classList.replace('bg-primary', 'bg-green-600');
+                        btnCopy.disabled = true;
+
+                        setTimeout(() => {
+                            btnCopy.innerHTML = originalHtml;
+                            btnCopy.classList.replace('bg-green-600', 'bg-primary');
+                            btnCopy.disabled = false;
+                        }, 1500);
+                    })
+                    .catch(err => {
+                        alert("클립보드 복사에 실패했습니다. 직접 복사해 주세요.");
+                        console.error('클립보드 복사 에러:', err);
+                    });
+            });
+        });
+
+        // 기존 버튼 인터랙션
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                if (!button.classList.contains('active:scale-[0.98]')) {
+                    button.style.transform = 'scale(0.97)';
+                }
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // 헤더 스크롤 효과
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm', 'backdrop-blur-md');
+                header.classList.replace('bg-surface', 'bg-surface/90');
+            } else {
+                header.classList.remove('shadow-sm', 'backdrop-blur-md');
+                header.classList.replace('bg-surface/90', 'bg-surface');
+            }
+        });
+    </script>
+</body></html>

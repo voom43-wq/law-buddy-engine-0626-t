@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LawBuddy - AI Legal Contract Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "surface-container-low": "#f3f3fe",
+                    "surface-dim": "#d9d9e5",
+                    "surface-variant": "#e1e2ed",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "tertiary": "#943700",
+                    "on-surface-variant": "#434655",
+                    "surface": "#faf8ff",
+                    "inverse-surface": "#2e3039",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary-fixed": "#360f00",
+                    "inverse-primary": "#b4c5ff",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#737686",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f0fb",
+                    "surface-container": "#ededf9",
+                    "on-secondary-container": "#586377",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-container": "#d5e0f8",
+                    "on-secondary-fixed": "#111c2d",
+                    "on-tertiary-container": "#ffede6",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#004ac6",
+                    "on-primary-container": "#eeefff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-background": "#191b23",
+                    "secondary": "#545f73",
+                    "surface-container-high": "#e7e7f3",
+                    "outline-variant": "#c3c6d7",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-surface": "#191b23",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#2563eb",
+                    "surface-tint": "#0053db",
+                    "secondary-fixed": "#d8e3fb",
+                    "on-error-container": "#93000a",
+                    "background": "#faf8ff",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "tertiary-container": "#bc4800",
+                    "surface-bright": "#faf8ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "max_width": "1080px",
+                    "xxl": "48px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "header_height": "64px",
+                    "lg": "24px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "h1": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "h3": ["Plus Jakarta Sans"],
+                    "h1-mobile": ["Plus Jakarta Sans"],
+                    "label-bold": ["Plus Jakarta Sans"],
+                    "h2": ["Plus Jakarta Sans"],
+                    "caption": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "h1": ["40px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "h3": ["20px", {"lineHeight": "30px", "fontWeight": "700"}],
+                    "h1-mobile": ["32px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "h2": ["28px", {"lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "caption": ["13px", {"lineHeight": "19.5px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.05) 0%, rgba(248, 250, 252, 0) 70%);
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface">
+<!-- TopAppBar Shell -->
+<header class="bg-surface dark:bg-inverse-surface h-[64px] w-full sticky top-0 z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center justify-between px-md max-w-[1080px] mx-auto w-full h-full">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" style="font-size: 24px;">shield</span>
+<span class="text-[22px] font-bold text-primary dark:text-primary-fixed">LawBuddy</span>
+<span class="hidden md:inline-block text-caption font-caption text-secondary dark:text-secondary-fixed-dim ml-sm">법률 정보 제공 서비스</span>
+</div>
+<nav class="hidden md:flex items-center gap-xl">
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary dark:border-primary-fixed pb-1" href="#">Case Search</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="code2.html">Contract Analysis</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Legal Chat</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">My Documents</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-secondary hover:bg-surface-container-low transition-colors p-2 rounded-full">search</button>
+<button class="bg-primary text-on-primary px-md py-xs rounded-lg text-label-bold font-label-bold active:scale-95 transition-transform" onclick="location.href='code2.html'">Get Started</button>
+</div>
+</div>
+</header>
+<main class="relative overflow-hidden">
+<!-- Hero Section -->
+<section class="hero-glow pt-[120px] pb-[80px] px-md">
+<div class="max-w-[1080px] mx-auto flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-xs px-md py-1 bg-primary-container/10 text-primary rounded-full mb-xl">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span class="text-label-bold">AI Legal Assistant</span>
+</div>
+<h1 class="font-h1 text-h1 text-[#1E293B] mb-md max-w-2xl mx-auto">
+                    사인하기 전, 30초만 확인하세요
+                </h1>
+<p class="font-body text-body text-[#64748B] mb-xxl max-w-lg mx-auto">
+                    AI가 위험 조항을 찾아 쉬운 말로 알려드려요. 복잡한 계약 용어 때문에 고민하지 마세요.
+                </p>
+<button class="h-[52px] px-xl bg-primary-container text-white rounded-[12px] font-bold text-[16px] hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 active:scale-95 flex items-center justify-center gap-base mb-xl" onclick="location.href='code2.html'">
+                    계약서 검토 시작하기
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<!-- Reassurance Badges -->
+<div class="flex flex-wrap justify-center gap-md mb-xxl">
+<div class="flex items-center gap-xs px-md py-2 bg-surface-bright border border-outline-variant/30 rounded-full shadow-sm">
+<span class="text-caption text-secondary font-medium">🔒 저장 안 함</span>
+</div>
+<div class="flex items-center gap-xs px-md py-2 bg-surface-bright border border-outline-variant/30 rounded-full shadow-sm">
+<span class="text-caption text-secondary font-medium">⚡ 30초 결과</span>
+</div>
+<div class="flex items-center gap-xs px-md py-2 bg-surface-bright border border-outline-variant/30 rounded-full shadow-sm">
+<span class="text-caption text-secondary font-medium">📋 무료 이용</span>
+</div>
+</div>
+<!-- Feature Preview Card -->
+<div class="w-full max-w-[900px] mt-xl relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-[20px] blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative bg-surface border border-outline-variant rounded-[16px] shadow-sm overflow-hidden aspect-video md:aspect-[21/9]">
+<div class="absolute inset-0 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A high-fidelity minimalist UI dashboard preview showing a legal contract analysis interface. On the left, a document with highlighted yellow and red risk areas. On the right, clean bento-style cards explaining legal risks in simple language with small security shield icons. The aesthetic is professional, using a crisp white and light blue palette, soft ambient lighting, and high-trust corporate design values." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpmJcUNoz1On155WMIk-nY_hgK2BdYehg2QjssO9rMKkS3RpEP9J0j9vIjaPaNcLxRylhR_MLdzTgJB2K9Q3AVDBAUn1Rm9Tl3bk0mq3LzAz4pcvm6ZPgQKWvXO75Y6NcfJL5CEb-Lt5rk1bEvXL7i7j6lDJ3j0Dm3j6RfYnvMPPxeVY83SkBGq5IFN70nKLJ17syEcbha0aF_024n9rh63WZgchejBfA2UokHbijML4kruzb4K8enJboWLNilQc-2esxoXelN2J1w"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Highlights -->
+<section class="py-xxl px-md bg-white">
+<div class="max-w-[1080px] mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Bento Card 1 -->
+<div class="md:col-span-2 bg-surface-container-low p-xl rounded-[16px] border border-outline-variant flex flex-col justify-between hover:border-primary/50 transition-colors">
+<div>
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<h3 class="font-h3 text-h3 mb-sm">전문가 수준의 리스크 감지</h3>
+<p class="text-secondary mb-lg">수만 건의 판례와 법령 데이터를 학습한 AI가 독소 조항과 불공정 계약을 즉시 찾아냅니다.</p>
+</div>
+<div class="flex items-center gap-sm mt-auto">
+<span class="px-md py-1 bg-white rounded-full text-caption border border-outline-variant">99.8% 정확도</span>
+<span class="px-md py-1 bg-white rounded-full text-caption border border-outline-variant">실시간 업데이트</span>
+</div>
+</div>
+<!-- Bento Card 2 -->
+<div class="bg-primary-container p-xl rounded-[16px] text-on-primary-container flex flex-col justify-center text-center">
+<div class="text-[48px] font-bold mb-xs">30s</div>
+<div class="font-h3 text-h3 mb-sm">초고속 분석</div>
+<p class="opacity-80">파일 업로드부터 결과 리포트까지 단 30초면 충분합니다.</p>
+</div>
+<!-- Bento Card 3 -->
+<div class="bg-surface p-xl rounded-[16px] border border-outline-variant hover:shadow-md transition-shadow">
+<div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center text-secondary mb-md">
+<span class="material-symbols-outlined">chat</span>
+</div>
+<h4 class="font-label-bold mb-xs">쉬운 용어 풀이</h4>
+<p class="text-caption text-secondary">어려운 법률 용어를 일상 언어로 번역하여 누구나 이해할 수 있게 설명합니다.</p>
+</div>
+<!-- Bento Card 4 -->
+<div class="md:col-span-2 bg-surface p-xl rounded-[16px] border border-outline-variant flex items-center gap-xl hover:shadow-md transition-shadow">
+<div class="hidden md:block w-32 h-32 bg-surface-container rounded-lg flex-shrink-0">
+<div class="w-full h-full flex items-center justify-center opacity-40">
+<span class="material-symbols-outlined text-[48px]">description</span>
+</div>
+</div>
+<div>
+<h4 class="font-label-bold mb-xs">모든 계약서 지원</h4>
+<p class="text-caption text-secondary">임대차, 근로계약, 용역, NDA 등 우리 삶에 밀접한 모든 유형의 계약서를 지원합니다.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-surface dark:bg-inverse-surface w-full py-xl border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row items-center justify-between px-md max-w-[1080px] mx-auto w-full gap-md">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="text-label-bold font-label-bold text-primary">LawBuddy</span>
+<p class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim text-center md:text-left">
+                    본 서비스는 법률 정보 제공이며 법률 자문이 아닙니다.
+                </p>
+</div>
+<div class="flex gap-xl">
+<a class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for hover effects
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.95)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // Sticky header background shift on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm');
+                header.classList.replace('bg-surface', 'bg-surface/90');
+                header.classList.add('backdrop-blur-md');
+            } else {
+                header.classList.remove('shadow-sm');
+                header.classList.replace('bg-surface/90', 'bg-surface');
+                header.classList.remove('backdrop-blur-md');
+            }
+        });
+    </script>
+</body></html>

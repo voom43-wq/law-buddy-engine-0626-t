@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LawBuddy - Contract Upload</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "surface-container-low": "#f3f3fe",
+                    "surface-dim": "#d9d9e5",
+                    "surface-variant": "#e1e2ed",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "tertiary": "#943700",
+                    "on-surface-variant": "#434655",
+                    "surface": "#faf8ff",
+                    "inverse-surface": "#2e3039",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffdbcd",
+                    "on-tertiary-fixed": "#360f00",
+                    "inverse-primary": "#b4c5ff",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#737686",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f0fb",
+                    "surface-container": "#ededf9",
+                    "on-secondary-container": "#586377",
+                    "on-primary-fixed": "#00174b",
+                    "secondary-container": "#d5e0f8",
+                    "on-secondary-fixed": "#111c2d",
+                    "on-tertiary-container": "#ffede6",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#004ac6",
+                    "on-primary-container": "#eeefff",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-background": "#191b23",
+                    "secondary": "#545f73",
+                    "surface-container-high": "#e7e7f3",
+                    "outline-variant": "#c3c6d7",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-surface": "#191b23",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#2563eb",
+                    "surface-tint": "#0053db",
+                    "secondary-fixed": "#d8e3fb",
+                    "on-error-container": "#93000a",
+                    "background": "#faf8ff",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "tertiary-container": "#bc4800",
+                    "surface-bright": "#faf8ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "max_width": "1080px",
+                    "xxl": "48px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "header_height": "64px",
+                    "lg": "24px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "h1": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "h3": ["Plus Jakarta Sans"],
+                    "h1-mobile": ["Plus Jakarta Sans"],
+                    "label-bold": ["Plus Jakarta Sans"],
+                    "h2": ["Plus Jakarta Sans"],
+                    "caption": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "h1": ["40px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "h3": ["20px", {"lineHeight": "30px", "fontWeight": "700"}],
+                    "h1-mobile": ["32px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-bold": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "h2": ["28px", {"lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "caption": ["13px", {"lineHeight": "19.5px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface">
+<!-- TopAppBar Shell -->
+<header class="bg-surface dark:bg-inverse-surface h-[64px] w-full sticky top-0 z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex items-center justify-between px-md max-w-[1080px] mx-auto w-full h-full">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" style="font-size: 24px;">shield</span>
+<span class="text-[22px] font-bold text-primary dark:text-primary-fixed">LawBuddy</span>
+<span class="hidden md:inline-block text-caption font-caption text-secondary dark:text-secondary-fixed-dim ml-sm">법률 정보 제공 서비스</span>
+</div>
+<nav class="hidden md:flex items-center gap-xl">
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Case Search</a>
+<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary dark:border-primary-fixed pb-1" href="#">Contract Analysis</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Legal Chat</a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">My Documents</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-secondary hover:bg-surface-container-low transition-colors p-2 rounded-full">search</button>
+<button class="bg-primary text-on-primary px-md py-xs rounded-lg text-label-bold font-label-bold active:scale-95 transition-transform">Get Started</button>
+</div>
+</div>
+</header>
+<main class="min-h-[calc(100vh-144px)] flex flex-col items-center py-xxl px-md"><div class="w-full max-w-[1080px] mx-auto flex flex-col gap-xl py-xl">
+<!-- Risk Summary Banner Card -->
+    <div id="risk-banner" class="bg-white border-l-4 border-[#BA1A1A] p-lg rounded-lg shadow-sm flex flex-col gap-xs">
+      <div id="banner-status-container" class="flex items-center gap-xs text-[#BA1A1A]">
+        <span id="banner-icon" class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">error</span>
+        <h3 id="banner-title" class="text-[20px] font-bold">주의 필요</h3>
+      </div>
+      <p id="banner-desc" class="text-[16px] text-[#1E293B]"></p>
+    </div>
+    <!-- Clause List Section -->
+    <div class="flex flex-col gap-lg">
+      <h3 class="text-[20px] font-bold text-[#1E293B]">위험 조항 상세 분석</h3>
+      <div id="clause-list" class="flex flex-col gap-md">
+        <!-- 동적으로 위험 조항 카드가 추가되는 영역 -->
+      </div>
+    </div>
+<!-- Guide Text -->
+<p class="text-caption text-[#64748B] text-center mt-md">
+    위험도 높음 조항부터 확인하고 협상 문구를 복사해 보내세요.
+  </p>
+</div></main>
+<!-- Footer Shell -->
+<footer class="bg-surface dark:bg-inverse-surface w-full py-xl border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row items-center justify-between px-md max-w-[1080px] mx-auto w-full gap-md">
+<div class="flex flex-col items-center md:items-start gap-xs">
+<span class="text-label-bold font-label-bold text-primary">LawBuddy</span>
+<p class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim text-center md:text-left">
+                    본 서비스는 법률 정보 제공이며 법률 자문이 아닙니다.
+                </p>
+</div>
+<div class="flex gap-xl">
+<a class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-secondary dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // 상세 보기 화면으로 이동하는 헬퍼 함수
+        window.viewDetail = function(index) {
+            sessionStorage.setItem('selected_clause_index', index);
+            location.href = 'code5.html';
+        };
+
+        // DOM이 로드되었을 때 데이터 렌더링
+        document.addEventListener('DOMContentLoaded', () => {
+            const resultStr = sessionStorage.getItem('analysis_result');
+            if (!resultStr) {
+                // 이전 결과 데이터가 없다면 업로드 화면으로 돌려보냄
+                location.href = 'code2.html';
+                return;
+            }
+
+            const result = JSON.parse(resultStr);
+            const summary = result.summary;
+            const clauses = result.clauses || [];
+
+            // 1. 종합 위험 배너 동적 설정
+            const riskBanner = document.getElementById('risk-banner');
+            const bannerStatusContainer = document.getElementById('banner-status-container');
+            const bannerIcon = document.getElementById('banner-icon');
+            const bannerTitle = document.getElementById('banner-title');
+            const bannerDesc = document.getElementById('banner-desc');
+
+            bannerDesc.textContent = summary.one_line;
+
+            if (summary.overall_risk === '높음') {
+                riskBanner.className = "bg-white border-l-4 border-[#BA1A1A] p-lg rounded-lg shadow-sm flex flex-col gap-xs";
+                bannerStatusContainer.className = "flex items-center gap-xs text-[#BA1A1A]";
+                bannerIcon.textContent = "error";
+                bannerTitle.textContent = "주의 필요 (위험도 높음)";
+            } else if (summary.overall_risk === '중간') {
+                riskBanner.className = "bg-white border-l-4 border-[#943700] p-lg rounded-lg shadow-sm flex flex-col gap-xs";
+                bannerStatusContainer.className = "flex items-center gap-xs text-[#943700]";
+                bannerIcon.textContent = "warning";
+                bannerTitle.textContent = "확인 필요 (위험도 중간)";
+            } else {
+                riskBanner.className = "bg-white border-l-4 border-[#2563EB] p-lg rounded-lg shadow-sm flex flex-col gap-xs";
+                bannerStatusContainer.className = "flex items-center gap-xs text-[#2563EB]";
+                bannerIcon.textContent = "check_circle";
+                bannerTitle.textContent = "안전함";
+            }
+
+            // 2. 위험 조항 카드 동적 생성
+            const clauseListContainer = document.getElementById('clause-list');
+            clauseListContainer.innerHTML = ''; // 기존 정적 카드 청소
+
+            if (clauses.length === 0) {
+                clauseListContainer.innerHTML = `
+                    <div class="bg-white p-lg rounded-[16px] shadow-sm text-center py-xl text-secondary">
+                        <span class="material-symbols-outlined text-[48px] mb-sm text-[#94A3B8]">verified</span>
+                        <p class="font-label-bold text-[#1E293B]">발견된 위험 조항이 없습니다.</p>
+                        <p class="text-caption mt-xs text-[#64748B]">안심하고 체결하셔도 좋습니다.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            clauses.forEach((clause, index) => {
+                // 등급에 따른 스타일링 변수 설정 (디자인 토큰 적용)
+                let dotColorClass = 'bg-[#BA1A1A]';
+                let textColorClass = 'text-[#BA1A1A]';
+
+                if (clause.risk_level === '중간') {
+                    dotColorClass = 'bg-[#943700]';
+                    textColorClass = 'text-[#943700]';
+                } else if (clause.risk_level === '낮음') {
+                    dotColorClass = 'bg-[#2563EB]';
+                    textColorClass = 'text-[#2563EB]';
+                }
+
+                // 2줄 말줄임 느낌을 주기 위한 previewText 파싱
+                let previewText = clause.plain_explanation;
+                if (previewText.length > 60) {
+                    previewText = previewText.substring(0, 60) + '...';
+                }
+
+                const cardHtml = `
+                    <div class="bg-white p-lg rounded-[16px] shadow-sm flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer" onclick="viewDetail(${index})">
+                        <div class="flex flex-col gap-xs">
+                            <div class="flex items-center gap-xs">
+                                <span class="w-2 h-2 rounded-full ${dotColorClass}"></span>
+                                <span class="text-caption font-label-bold ${textColorClass}">${clause.risk_level}</span>
+                            </div>
+                            <h4 class="text-[16px] font-bold text-[#1E293B]">${clause.category}</h4>
+                            <p class="text-caption text-[#64748B]">${previewText}</p>
+                        </div>
+                        <span class="material-symbols-outlined text-[#64748B]">chevron_right</span>
+                    </div>
+                `;
+                clauseListContainer.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        });
+
+        // 기존 버튼 인터랙션
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                if (!button.classList.contains('active:scale-[0.98]')) {
+                    button.style.transform = 'scale(0.97)';
+                }
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // 헤더 스크롤 효과
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm', 'backdrop-blur-md');
+                header.classList.replace('bg-surface', 'bg-surface/90');
+            } else {
+                header.classList.remove('shadow-sm', 'backdrop-blur-md');
+                header.classList.replace('bg-surface/90', 'bg-surface');
+            }
+        });
+    </script>
+</body></html>
